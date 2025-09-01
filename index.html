@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>
+      Online SSTV Encoder - Encode Images to Slow Scan Television Audio
+    </title>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Mathieu Renaud" />
+    <meta
+      name="description"
+      content="Encode images into SSTV (Slow Scan Television) audio signals online. Supports Robot36, Scottie1, Martin1, and other ham radio modes directly in your browser."
+    />
+    <meta
+      name="keywords"
+      content="SSTV Encoder, Slow Scan Television, Robot36, Scottie1, Martin1, ham radio, image to audio, amateur radio SSTV, browser-based SSTV encoder"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://sstv-encoder.mathieurenaud.fr/" />
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Online SSTV Encoder - Encode Images to Slow Scan Television Audio"
+    />
+    <meta
+      property="og:description"
+      content="Easily encode images into SSTV transmissions like Robot36 or Scottie1 directly in your browser. No software or plugins required."
+    />
+    <meta property="og:url" content="https://sstv-encoder.mathieurenaud.fr/" />
+    <meta
+      property="og:image"
+      content="https://sstv-encoder.mathieurenaud.fr/assets/preview.jpg"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SSTV Encoder - Encode Images to Slow Scan Television Audio"
+    />
+    <meta
+      name="twitter:description"
+      content="Encode images into SSTV (Robot36, Scottie, Martin) audio signals directly in your browser with this fast, accurate SSTV encoder."
+    />
+    <meta
+      name="twitter:image"
+      content="https://sstv-encoder.mathieurenaud.fr/assets/preview.jpg"
+    />
+    <meta name="twitter:site" content="@Mathieu_Renaud_" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "SSTV Encoder",
+        "url": "https://sstv-encoder.mathieurenaud.fr/",
+        "description": "Browser-based SSTV encoder that converts images into Slow Scan Television audio. Supports Robot36, Scottie1, Martin1, and more.",
+        "author": {
+          "@type": "Person",
+          "name": "Mathieu Renaud",
+          "url": "https://mathieurenaud.fr/"
+        },
+        "image": "https://sstv-encoder.mathieurenaud.fr/assets/preview.jpg"
+      }
+    </script>
+
+    <!-- Favicon and Manifest -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/assets/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link
+      rel="mask-icon"
+      href="/assets/safari-pinned-tab.svg"
+      color="#2b5797"
+    />
+    <meta name="msapplication-TileColor" content="#2b5797" />
+
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-P4NBGT8P");
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Start Clarity banner -->
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "t3yyo5pmzr");
+    </script>
+    <!-- End Clarity banner -->
+
+    <!-- Start cookieyes banner -->
+    <script
+      id="cookieyes"
+      type="text/javascript"
+      src="https://cdn-cookieyes.com/client_data/12e96195c8429d98077f4433/script.js"
+    ></script>
+    <!-- End cookieyes banner -->
+
+    <!-- Styles and Scripts -->
+    <link rel="stylesheet" href="style/global.css" />
+    <link rel="stylesheet" href="style/main.css" />
+    <link rel="stylesheet" href="style/content.css" />
+    <script type="module" src="/scripts/main.js"></script>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-P4NBGT8P"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <header class="header">
+      <h1>Online SSTV Encoder</h1>
+      <p>
+        by
+        <a href="https://mathieurenaud.fr/" rel="noopener">Mathieu Renaud</a>
+      </p>
+    </header>
+
+    <main class="main-container">
+      <h2>Convert Images to Slow Scan Television Audio</h2>
+      <p>
+        Load an image (PNG, JPG, etc.) to generate the encoded SSTV audio file
+      </p>
+
+      <label for="imageInput" class="file-drop-zone" id="dropZone">
+        <p>Drag & Drop an image file or Click to Upload</p>
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <p class="filename" id="imageFileNameDisplay">No file selected</p>
+      </label>
+
+      <div class="selector-container">
+        <label for="modeSelect" class="selector-label"
+          >SSTV Encoding Mode :</label
+        >
+
+        <select id="modeSelect" class="selector">
+          <optgroup label="Fast Transmission (Lower Resolution)">
+            <option value="robot36" selected>
+              ⚡ Robot36 - 320×240 (~36s)
+            </option>
+            <option value="robot72">⚡ Robot72 - 320×240 (~72s)</option>
+          </optgroup>
+          <optgroup label="Balanced Modes">
+            <option value="scottie1">🚀 Scottie1 - 320×256 (~110s)</option>
+            <option value="scottie2">🚀 Scottie2 - 320×256 (~71s)</option>
+            <option value="martin2">🚀 Martin2 - 320×256 (~58s)</option>
+          </optgroup>
+          <optgroup label="High Quality (Slower Transmission)">
+            <option value="martin1">🎯 Martin1 - 320×256 (~114s)</option>
+            <option value="scottiesdx">🎯 ScottieSDX - 640×496 (~539s)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <button id="encodeButton" disabled>Encode image to SSTV</button>
+
+      <progress id="encodeProgress" value="0" max="100"></progress>
+
+      <canvas id="sstvCanvas"></canvas>
+
+      <button id="downloadAudioButton" style="display: none">
+        Download Audio
+      </button>
+
+      <p id="errorMessage"></p>
+
+      <div id="feedbackCard" class="feedback-card" style="display: none">
+        <p>
+          I am new to developing this SSTV encodind tool. If you encounter any
+          difficulties during the encoding process, or if you would like to
+          share SSTV audio samples for testing, your feedback would be greatly
+          appreciated as I don't save any audio or images as it's 100%
+          open-source and client side.
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://www.linkedin.com/in/mathieu-renaud-inge/"
+          >
+            Contact-me.
+          </a>
+        </p>
+      </div>
+    </main>
+
+    <section class="theory-section content">
+      <h2>
+        Learn <strong>Slow Scan Television (SSTV)</strong> and <br />
+        How to <strong>Encode Images into SSTV Audio</strong>
+      </h2>
+
+      <p>
+        <strong>Slow Scan Television</strong> or <strong>SSTV</strong> is a
+        method for transmitting static pictures by converting them into
+        modulated audio tones. Instead of sending video streams that require
+        high bandwidth, SSTV encodes each image line by line into audio
+        frequencies, allowing <strong>amateur radio operators</strong> and space
+        agencies to share visuals across long distances using very little
+        spectrum and bandwidth. By turning your
+        <strong>images into SSTV audio files</strong>, you can transmit pictures
+        over radio channels with the same efficiency that made SSTV popular for
+        decades.
+      </p>
+
+      <p>
+        Originally developed in the 1950s for military and research purposes,
+        SSTV quickly spread into amateur radio where it remains widely used.
+        Today, operators use it to share photos during contacts, to experiment
+        with low-bandwidth data transmission, or even to send and receive
+        commemorative images from the
+        <strong>International Space Station</strong>. With this modern
+        <strong>SSTV encoder</strong>, you can easily transform your own images
+        into audio signals ready for transmission over HF, VHF, or UHF radios.
+      </p>
+
+      <h3>SSTV Signal Structure</h3>
+      <p>
+        Every SSTV transmission follows a predictable pattern that makes
+        accurate encoding and decoding possible. When you generate SSTV audio
+        from an image, the resulting file includes:
+      </p>
+      <ul>
+        <li>
+          <strong>Leader tone</strong>: A steady tone around 1900 Hz that
+          signals the start of the transmission.
+        </li>
+        <li>
+          <strong>Break signal</strong>: A quick lower tone near 1200 Hz
+          separating the leader from the header.
+        </li>
+        <li>
+          <strong>VIS code</strong>: Encodes the chosen SSTV mode so that
+          receivers know how to reconstruct the image.
+        </li>
+        <li>
+          <strong>Synchronization pulses</strong>: Mark the beginning of each
+          image line or channel.
+        </li>
+        <li>
+          <strong>Image scan lines</strong>: The actual encoded picture data,
+          where pixel brightness and color are mapped into specific frequencies.
+        </li>
+      </ul>
+
+      <h3>Popular SSTV Modes</h3>
+      <p>
+        When you encode an image to SSTV audio, you can select from different
+        transmission modes depending on the trade-off you need between quality
+        and speed. The most common modes include:
+      </p>
+      <table class="encoding-table">
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Resolution</th>
+            <th>Transmission Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Robot36</td>
+            <td>320 × 240</td>
+            <td>~ 36 seconds</td>
+          </tr>
+          <tr>
+            <td>Scottie1</td>
+            <td>320 × 256</td>
+            <td>~ 110 seconds</td>
+          </tr>
+          <tr>
+            <td>Martin1</td>
+            <td>320 × 256</td>
+            <td>~ 114 seconds</td>
+          </tr>
+          <tr>
+            <td>Robot72</td>
+            <td>320 × 240</td>
+            <td>~ 72 seconds</td>
+          </tr>
+          <tr>
+            <td>Martin2</td>
+            <td>320 × 256</td>
+            <td>~ 58 seconds</td>
+          </tr>
+          <tr>
+            <td>Scottie2</td>
+            <td>320 × 256</td>
+            <td>~ 71 seconds</td>
+          </tr>
+          <tr>
+            <td>ScottieSDX</td>
+            <td>640 × 496</td>
+            <td>~ 539 seconds</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Encoding Process</h3>
+      <p>
+        Generating an SSTV audio signal from an image involves precise digital
+        signal processing. This browser-based encoder typically performs these
+        steps:
+      </p>
+      <ol>
+        <li>
+          Prepare the selected image and resize it to match the chosen SSTV
+          mode.
+        </li>
+        <li>
+          Insert the leader tone, break signal, and VIS header to announce the
+          mode.
+        </li>
+        <li>
+          Convert each scan line into corresponding frequencies for brightness
+          and color channels.
+        </li>
+        <li>
+          Encode Y (luminance) and U/V (color difference) channels for
+          full-color modes.
+        </li>
+        <li>
+          Assemble the tones into an audio waveform (WAV, MP3, etc.) ready for
+          playback or transmission.
+        </li>
+      </ol>
+
+      <h3>Technical Characteristics</h3>
+      <p>
+        SSTV audio typically occupies 1500 to 2300 Hz, well within normal voice
+        bandwidth. Each pixel’s intensity is represented by holding a frequency
+        for a short time slice. Color transmissions use three channels (Y, U, V)
+        to produce full images. By encoding your pictures into these tones, you
+        create audio files that any compatible SSTV receiver can turn back into
+        visuals.
+      </p>
+      <p>
+        Synchronization signals remain critical: they keep receivers locked to
+        the correct timing, preventing misaligned or distorted images during
+        reception.
+      </p>
+
+      <h3>Use Cases for SSTV Encoding</h3>
+      <ul>
+        <li>
+          Send personal or experimental pictures during ham radio contacts
+        </li>
+        <li>
+          Transmit educational or commemorative images to space stations and
+          other listeners
+        </li>
+        <li>
+          Demonstrate modulation and signal processing in classrooms or training
+          sessions
+        </li>
+        <li>
+          Broadcast simple visual messages in emergency or disaster scenarios
+          where bandwidth is limited
+        </li>
+        <li>
+          Create SSTV audio archives for research, hobby, or forensic analysis
+        </li>
+      </ul>
+
+      <h3>Modern SSTV Encoding Tools</h3>
+      <p>
+        In the past, SSTV encoding was limited to desktop software such as
+        <strong>MMSSTV</strong> or specialized ham radio programs. Today, thanks
+        to <strong>JavaScript</strong> and the <strong>Web Audio API</strong>,
+        you can encode images into SSTV audio files directly in your browser
+        without installing anything. This makes
+        <strong>web-based SSTV encoders</strong>
+        ideal for beginners, educators, and hobbyists who want a quick and
+        portable way to generate SSTV signals.
+      </p>
+      <ul>
+        <li>
+          <strong>SSTV Encoder (Android)</strong>: Convert images into SSTV
+          tones for live transmission -
+          <a
+            href="https://play.google.com/store/apps/details?id=om.sstvencoder"
+            target="_blank"
+            rel="nofollow noopener"
+            >SSTV Encoder on Google Play</a
+          >
+        </li>
+        <li>
+          <strong>SSTV Decoder (Android)</strong>: For receiving and viewing
+          SSTV signals -
+          <a
+            href="https://play.google.com/store/apps/details?id=xdsopl.robot36"
+            target="_blank"
+            rel="nofollow noopener"
+            >Robot36 on Google Play</a
+          >
+        </li>
+      </ul>
+      <p>
+        With both encoders and decoders now available on the web and on mobile,
+        it’s easier than ever to experiment with SSTV from anywhere.
+      </p>
+
+      <h3>Conclusion</h3>
+      <p>
+        <strong>Encoding images into SSTV audio</strong> keeps this historic
+        radio technique alive in the digital age. Whether you are a ham operator
+        sharing pictures, a teacher demonstrating analog communications, or a
+        hobbyist curious about radio signals, a browser-based
+        <strong>SSTV encoder</strong>
+        provides a simple, cross-platform solution. Start converting your images
+        to SSTV audio and explore how sound can carry pictures across the world.
+      </p>
+    </section>
+
+    <section class="faq-section content">
+      <h2>Frequently Asked Questions about SSTV Encoding</h2>
+
+      <h3>What is SSTV encoding and how does it work?</h3>
+      <p>
+        SSTV, or Slow Scan Television, is a way to send still pictures by
+        turning them into audio tones. An <strong>SSTV encoder</strong> takes an
+        image, processes it line by line, and generates a sequence of audio
+        frequencies that represent the brightness and color values. This audio
+        file can then be played through a radio transmitter so that other
+        stations can receive and decode the image back.
+      </p>
+
+      <h3>Can I encode images into SSTV audio directly in my browser?</h3>
+      <p>
+        Yes. Thanks to technologies like <strong>JavaScript</strong> and the
+        <strong>Web Audio API</strong>, you can convert images into SSTV tones
+        online without installing software. This site provides a
+        <strong>browser-based SSTV encoder</strong> that supports modes such as
+        Robot36, Scottie1, and Martin1, letting you generate ready-to-transmit
+        audio files instantly.
+      </p>
+
+      <h3>What types of image files can I use for SSTV encoding?</h3>
+      <p>
+        You can upload standard image formats such as
+        <strong>JPG and PNG</strong>. For the best quality, use clear, properly
+        scaled images that match the resolution of the selected SSTV mode.
+      </p>
+
+      <h3>What are the most common SSTV modes for encoding?</h3>
+      <p>
+        Popular SSTV encoding modes include
+        <strong>Robot36, Scottie1, Martin1, Scottie2,</strong> and
+        <strong>ScottieSDX</strong>. Each mode balances image resolution and
+        transmission speed differently. When you encode with this tool, the
+        proper <strong>VIS code</strong> is added automatically so receivers can
+        identify the format and decode it correctly.
+      </p>
+
+      <h3>Do I need a license to transmit SSTV audio I generate?</h3>
+      <p>
+        Yes. In most countries, transmitting SSTV over amateur radio frequencies
+        requires a valid ham radio license. However, creating SSTV audio files
+        or experimenting with them locally (without transmission) is legal and
+        free to use. Always check your local regulations before broadcasting
+        SSTV signals.
+      </p>
+    </section>
+
+    <section class="social-section content">
+      <h2>Connect with Mathieu Renaud</h2>
+      <p>You can find more about me and follow my work here:</p>
+      <ul>
+        <li>
+          <strong>Website</strong>:
+          <a href="https://resume.mathieurenaud.fr" target="_blank"
+            >https://resume.mathieurenaud.fr</a
+          >
+        </li>
+        <li>
+          <strong>GitHub</strong>:
+          <a
+            href="https://github.com/Equinoxis"
+            target="_blank"
+            rel="nofollow noopener"
+            >https://github.com/Equinoxis</a
+          >
+        </li>
+        <li>
+          <strong>LinkedIn</strong>:
+          <a
+            href="https://www.linkedin.com/in/mathieu-renaud-inge"
+            target="_blank"
+            rel="noopener"
+            >https://www.linkedin.com/in/mathieu-renaud-inge</a
+          >
+        </li>
+      </ul>
+
+      <p>
+        View the source code of this SSTV Encoder on GitHub:
+        <a
+          href="https://github.com/Equinoxis/sstv-encoder"
+          target="_blank"
+          rel="nofollow noopener"
+          >https://github.com/Equinoxis/sstv-encoder</a
+        >
+      </p>
+    </section>
+
+    <!-- Start Ko-fi banner -->
+    <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+    <script>
+      kofiWidgetOverlay.draw("equinoxis", {
+        type: "floating-chat",
+        "floating-chat.donateButton.text": "Support me",
+        "floating-chat.donateButton.background-color": "#fcbf47",
+        "floating-chat.donateButton.text-color": "#323842",
+      });
+    </script>
+    <!-- End Ko-fi banner -->
+  </body>
+</html>

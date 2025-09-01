@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+Sitemap: https://sstv-encoder.mathieurenaud.fr/sitemap.xml
