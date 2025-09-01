@@ -1,42 +1,37 @@
-# TODO
-
 # SSTV Encoder
 
 ## Overview
 
-**SSTV Encoder** is a browser-based tool that allows users to decode Slow Scan Television (SSTV) audio signals into images directly in the browser. It supports popular ham radio SSTV formats such as Robot36, Scottie1, Martin1, and more.
+**SSTV Encoder** is a browser-based tool that lets you convert images into Slow Scan Television (SSTV) audio signals directly in your browser. It supports popular ham radio SSTV formats such as Robot36, Scottie1, Martin1, and more. Allowing you to generate ready-to-transmit audio files without installing any software.
 
 ### Key Features
 
-- Upload an SSTV audio file (MP3, WAV, etc.)
-- Detect and decode SSTV signals (automatic mode detection via VIS code)
+- Upload an image file (JPG, PNG, etc.)
+- Convert images into SSTV audio tones
 - Supports multiple SSTV modes: Robot36, Scottie1, Martin1, ScottieDX, etc.
-- Visual decoding progress and image rendering on canvas
-- FFT resolution customization for quality/speed trade-offs
-- Fully client-side, no server required
+- Real-time encoding progress and waveform preview
+- Select transmission mode for speed/resolution trade-offs
+- 100% client-side encoding, no server or external software required
 
 ## Live Demo
 
-Try it here: [sstv-decoder.mathieurenaud.fr](https://sstv-decoder.mathieurenaud.fr)
-
-Or try a sample audio file:
-🎧 [Download test.mp3](https://sstv-decoder.mathieurenaud.fr/assets/test.mp3)
+Try it here: [sstv-encoder.mathieurenaud.fr](https://sstv-encoder.mathieurenaud.fr)
 
 ## Technologies Used
 
-- **JavaScript (Vanilla)** for decoding logic and UI
-- **Web Audio API** for audio signal analysis
-- **FFT + Barycentric Interpolation** for precise frequency detection
-- **HTML5 Canvas** for real-time image generation
-- **Modular SSTV mode specs** via VIS code interpretation
+- **JavaScript (Vanilla)** for encoding logic and UI
+- **Web Audio API** for audio tone generation
+- **SSTV Mode Specifications** for accurate VIS code and timing
+- **HTML5 Canvas** for pre-processing and resizing images
+- **Modular mode profiles** for Robot, Scottie, Martin, and more
 
 ## How to Use
 
-1. Open the [live SSTV decoder](https://sstv-decoder.mathieurenaud.fr) in your browser.
-2. Upload an SSTV audio recording (WAV, MP3, etc.).
-3. Select FFT quality if needed (higher = slower but more accurate).
-4. Click **Decode SSTV** and wait for the image to appear.
-5. Use the **Download Image** button to save the output.
+1. Open the [live SSTV encoder](https://sstv-encoder.mathieurenaud.fr) in your browser.
+2. Upload an image file.
+3. Choose your preferred SSTV mode (Robot36, Scottie1, Martin1, etc.).
+4. Click **Encode Image** to generate the SSTV audio file.
+5. Play the file for transmission via your radio, or use the **Download Audio** button to save it.
 
 ## Supported Modes
 
@@ -51,13 +46,13 @@ Or try a sample audio file:
 
 ## Installation
 
-No installation is needed. Just open the `index.html` file locally or use the hosted version online.
+No installation required. Just open the `index.html` file locally or use the hosted version online.
 
 To run locally:
 
 ```bash
-git clone https://github.com/Equinoxis/sstv-decoder.git
-cd sstv-decoder
+git clone https://github.com/Equinoxis/sstv-encoder.git
+cd sstv-encoder
 open index.html
 ```
 
